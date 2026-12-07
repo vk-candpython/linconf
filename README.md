@@ -318,7 +318,7 @@ sudo apt install safeeyes
     // === EDITOR: TYPOGRAPHY (Шрифты и текст) ===
     "editor.fontFamily"                            : "Fira Code SemiBold, monospace",
     "editor.fontWeight"                            : "bold",
-    "editor.fontSize"                              : 14,
+    "editor.fontSize"                              : 15,
     "editor.lineHeight"                            : 2,
     "editor.letterSpacing"                         : 1,
     "editor.fontLigatures"                         : false,
@@ -359,6 +359,8 @@ sudo apt install safeeyes
 
     // === FILES & EXPLORER (Файлы и дерево) ===
     "files.autoSave"                               : "afterDelay",
+    "files.insertFinalNewline"                     : true,
+    "files.trimFinalNewlines"                      : true,
     "files.trimTrailingWhitespace"                 : true,
     "explorer.confirmDelete"                       : true,
     "explorer.confirmDragAndDrop"                  : true,
@@ -555,25 +557,20 @@ sudo sysctl --system
 # /etc/fstab
 
 
-# <file system>                            <mount point>    <type>  <options>                                                   <dump>  <pass>
-
-
 # EFI System Partition
-/dev/disk/by-uuid/{YOUR UUID}              /boot/efi        vfat    defaults,umask=0077                                           0       1
+/dev/disk/by-uuid/{YOUR UUID}  /boot/efi  vfat  defaults,umask=0077  0  1
 
 
-# Root Partition (SSD Optimized)
-UUID={YOUR UUID}                           /                ext4    defaults,noatime,journal_ioprio=0,commit=60,errors=remount-ro 0       1
+# Root Partition
+UUID={YOUR UUID}  /  ext4  defaults,noatime,errors=remount-ro  0  1
 
 
-# Swap File (Low priority to keep it as a last resort)
-/swapfile                                  none             swap    sw,pri=1                                                      0       0
+# Swap File
+/swapfile  none  swap  sw  0  0
 
 
-# Memory Resident File Systems (Fast & Stealthy)
-tmpfs                                      /tmp             tmpfs   defaults,noatime,mode=1777,size=4G,nosuid,nodev               0       0
-tmpfs                                      /var/log         tmpfs   defaults,noatime,mode=0755,size=256M,nosuid,nodev             0       0
-tmpfs                                      /var/tmp         tmpfs   defaults,noatime,mode=1777,size=2G,nosuid,nodev               0       0
+# Temporary Files
+tmpfs  /tmp  tmpfs  defaults,noatime,mode=1777,size=4G,nosuid,nodev  0  0
 ```
 
 
@@ -640,10 +637,10 @@ sudo systemctl enable --now fstrim.timer
 
 GRUB_DEFAULT=0
 GRUB_TIMEOUT=3
-GRUB_DISTRIBUTOR="Ubuntu realtime-lowlatency"
-GRUB_TERMINAL=console 
+GRUB_DISTRIBUTOR="Ubuntu (Vladislav Khudash)"
+GRUB_TERMINAL=console
 GRUB_CMDLINE_LINUX=""
-GRUB_CMDLINE_LINUX_DEFAULT="quiet splash reboot=efi fbcon=nodefer vsyscall=none pti=on slab_nomerge page_alloc.shuffle=1 mitigations=on threadirqs rcutree.use_softirq=0 rcutree.kthread_prio=1 skew_tick=1 tsx=off preempt=full intel_pstate=active nouveau.modeset=0 nvidia-drm.modeset=1 i915.fastboot=1 transparent_hugepage=madvise mem_sleep_default=deep zswap.enabled=1 zswap.compressor=zstd zswap.zpool=zsmalloc nvme_core.default_ps_max_latency_us=10000 nvme_core.io_timeout=255 nvme_core.admin_timeout=60 nosoftlockup nowatchdog nmi_watchdog=0 audit=0 printk.time=0 loglevel=0 systemd.show_status=0"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash preempt=full transparent_hugepage=madvise lockdown=integrity intel_iommu=on mitigations=auto audit=0 nowatchdog nmi_watchdog=0 nosoftlockup"
 
 
 
@@ -1035,11 +1032,11 @@ gsettings set org.gnome.desktop.peripherals.keyboard delay 300
 gsettings set org.gnome.desktop.peripherals.keyboard repeat-interval 30
 
 # Visuals: Scaling and cursor size for better visibility on high-res displays
-gsettings set org.gnome.desktop.interface text-scaling-factor 1.50
-gsettings set org.gnome.desktop.interface cursor-size 50
+gsettings set org.gnome.desktop.interface text-scaling-factor 1.60
+gsettings set org.gnome.desktop.interface cursor-size 30
 
 # Visuals: Night Light temperature (K)
-gsettings set org.gnome.settings-daemon.plugins.color night-light-temperature 2000
+gsettings set org.gnome.settings-daemon.plugins.color night-light-temperature 3200
 ```
 
 
@@ -1219,61 +1216,35 @@ sudo systemctl enable --now tlp
 # /etc/tlp.conf
 
 
-# ------------------------------------------------------------------------------
-# TLP Configuration - Optimized for LOQ Low-Latency & Battery Life
-# ------------------------------------------------------------------------------
+# TLP 1.8.0 - Lenovo LOQ 15IAX9
 
 
-TLP_ENABLE                          = 1
-TLP_DEFAULT_MODE                    = AC
-TLP_PERSISTENT_DEFAULT              = 0
+TLP_ENABLE=1
 
 
-# --- CPU Management ---
-CPU_SCALING_GOVERNOR_ON_AC          = performance
-CPU_SCALING_GOVERNOR_ON_BAT         = powersave
+# ============================================================================
+# CPU - INTEL P-STATE ACTIVE
+# ============================================================================
 
-CPU_SCALING_MIN_FREQ_ON_AC          = 0
-CPU_SCALING_MAX_FREQ_ON_AC          = 0
-CPU_SCALING_MIN_FREQ_ON_BAT         = 800000
-CPU_SCALING_MAX_FREQ_ON_BAT         = 0
+CPU_SCALING_GOVERNOR_ON_AC=powersave
+CPU_SCALING_GOVERNOR_ON_BAT=powersave
 
-CPU_BOOST_ON_AC                     = 1
-CPU_BOOST_ON_BAT                    = 0
+CPU_ENERGY_PERF_POLICY_ON_AC=performance
+CPU_ENERGY_PERF_POLICY_ON_BAT=balance_power
 
-CPU_ENERGY_PERF_POLICY_ON_AC        = performance
-CPU_ENERGY_PERF_POLICY_ON_BAT       = balance_power
+CPU_BOOST_ON_AC=1
+CPU_BOOST_ON_BAT=0
 
-CPU_MAX_PERF_ON_BAT                 = 30
-
-
-# --- GPU Management (NVIDIA/Radeon) ---
-NVIDIA_DYNAMIC_POWERMGMT_ON_AC      = 0
-NVIDIA_DYNAMIC_POWERMGMT_ON_BAT     = 1
+CPU_HWP_DYN_BOOST_ON_AC=1
+CPU_HWP_DYN_BOOST_ON_BAT=0
 
 
-# --- Storage & PCIe ---
-PCIE_ASPM_ON_AC                     = performance
-PCIE_ASPM_ON_BAT                    = powersave
+# ============================================================================
+# LENOVO BATTERY CONSERVATION
+# ============================================================================
 
-
-# --- Connectivity ---
-DEVICES_TO_DISABLE_ON_STARTUP       = "bluetooth"
-DEVICES_TO_DISABLE_ON_BAT           = "bluetooth"
-
-
-# --- Battery Care ---
-BATT_CONSERVATION_MODE              = 1
-RESTORE_THRESHOLDS_ON_AC            = 1
-
-
-# --- Platform & Sound ---
-SOUND_POWER_SAVE_ON_AC              = 0
-SOUND_POWER_SAVE_ON_BAT             = 0
-SOUND_POWER_SAVE_TIMEOUT            = 0
-
-PLATFORM_PROFILE_ON_AC              = performance
-PLATFORM_PROFILE_ON_BAT             = balanced
+START_CHARGE_THRESH_BAT0=0
+STOP_CHARGE_THRESH_BAT0=1
 ```
 
 
@@ -1330,26 +1301,34 @@ sudo systemctl enable --now preload
 # /etc/preload.conf
 
 
-[model]
-cycle          = 30
-usecorrelation = true
+# ====================
+# PRELOAD 0.6.4 
+# NVMe SSD
+# ====================
 
-minsize   = 50000
-memtotal  = 80
-memfree   = 20
-memcached = 30
+
+[model]
+
+cycle=20
+usecorrelation=true
+minsize=2000000
+
+memtotal=-10
+memfree=50
+memcached=0
 
 
 [system]
-doscan    = true
-dopredict = true
-autosave  = 3600
-mapprefix = /usr/;/lib/;/var/cache/;!/dev
-exeprefix = !/usr/sbin/;!/usr/local/sbin/;/usr/bin/;/usr/local/bin/
 
-processes    = 50
-sortstrategy = 0
-debug        = false
+doscan=true
+dopredict=true
+autosave=3600
+
+mapprefix=/usr/;/lib;/var/cache/;!/
+exeprefix=!/usr/sbin/;!/usr/local/sbin/;/usr/;!/
+
+processes=30
+sortstrategy=0
 ```
 
 
@@ -1365,7 +1344,6 @@ debug        = false
 
 [main]
 plugins=ifupdown,keyfile
-connectivity-check=no
 
 
 [ifupdown]
@@ -1374,13 +1352,6 @@ managed=false
 
 [device]
 wifi.scan-rand-mac-address=yes
-wifi.powersave=1
-
-
-[connection]
-wifi.cloned-mac-address=random
-ethernet.cloned-mac-address=random
-ipv4.dhcp-timeout=10
 
 
 
@@ -2057,22 +2028,18 @@ Debug false
 
 
 [Journal]
+
+# Store logs in RAM only
 Storage=volatile
 
+# Maximum journal memory usage
 RuntimeMaxUse=64M
-MaxRetentionSec=2h
 
-Compress=no
+# Compress journal data
+Compress=yes
 
-ForwardToSyslog=no
-ForwardToConsole=no
-ForwardToKMsg=no
+# Disable wall message forwarding
 ForwardToWall=no
-
-SyncIntervalSec=0
-RateLimitIntervalSec=30s
-RateLimitBurst=10000
-Seal=no
 
 
 
