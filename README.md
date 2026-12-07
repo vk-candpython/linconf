@@ -999,67 +999,7 @@ EndSection
 <summary><strong><code>/etc/environment</code></strong></summary>
 
 ```bash
-# --- System Paths ---
-PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
-
-# --- OpenMP ---
-OMP_STACKSIZE=8M
-OMP_DYNAMIC=true
-OMP_WAIT_POLICY=passive
-OMP_NESTED=false
-
-# --- glibc / Resolver ---
-GLIBC_TUNABLES="glibc.malloc.trim_threshold=262144:glibc.malloc.mmap_threshold=262144:glibc.malloc.mmap_max=32768:glibc.malloc.arena_max=4"
-RES_OPTIONS="timeout:1 attempts:3 rotate ndots:1"
-PYTHONOPTIMIZE=1
-
-# --- Java ---
-_JAVA_OPTIONS="-XX:+UseG1GC -XX:MaxGCPauseMillis=100"
-JAVA_TOOL_OPTIONS="-Xms512m -Xmx2g"
-
-# --- NVIDIA ---
-__GLX_VENDOR_LIBRARY_NAME=nvidia
-__GL_SHADER_DISK_CACHE=1
-__GL_SHADER_DISK_CACHE_PATH="/home/vladislav_khudash/.nvidia-shader-cache"
-__GL_SHADER_DISK_CACHE_COMPRESS=1
-__GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1
-__GL_YIELD=USLEEP
-
-# --- Mesa / Vulkan ---
-MESA_DEBUG=0
-MESA_NO_ERROR=1
-MESA_GLSL_CACHE_DISABLE=0
-MESA_SHADER_CACHE_DIR="/home/vladislav_khudash/.mesa_shader_cache"
-MESA_VK_WSI_PRESENT_MODE=mailbox
-VK_LOADER_LAYERS_DISABLE=~implicit~,~explicit~
-
-# --- Wayland ---
-GBM_BACKEND=nvidia-drm
-EGL_PLATFORM=wayland
-
-# --- DXVK / Video / CUDA ---
-DXVK_LOG_LEVEL=none
-DXVK_STATE_CACHE=1
-DXVK_SHADER_DISK_CACHE_PATH="/home/vladislav_khudash/.dxvk-cache"
-VDPAU_TRACE=0
-LIBVA_MESSAGING_LEVEL=0
-CUDA_CACHE_PATH="/home/vladislav_khudash/.cuda-cache"
-CUDA_LAUNCH_BLOCKING=0
-
-# --- Intel ---
-INTEL_DEBUG=null
-INTEL_LOW_POWER_ENCODE=1
-
-# --- GTK / Qt / SDL ---
-GDK_BACKEND=wayland
-NO_AT_BRIDGE=1
-SDL_VIDEODRIVER=wayland,x11
-QT_QPA_PLATFORM=wayland
-QT_LOGGING_RULES="*.debug=false;*.info=false;*.warning=false"
-
-# --- Wine / Proton ---
-WINEDEBUG=-all
-PROTON_LOG=0
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games"
 ```
 
 </details>
