@@ -135,6 +135,8 @@
 
 | Component | Model |
 |-----------|-------|
+| **Ubuntu** | 26.04.1 LTS |
+| **Kernel** | XanMod LTS |
 | **Laptop** | LOQ-15IAX9 |
 | **CPU** | Intel Core i5-12450HX (8 cores) |
 | **GPU** | NVIDIA RTX 2050 Laptop |
