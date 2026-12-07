@@ -102,7 +102,7 @@
 
 
 
-## Chromium Extensions
+## Browser Firefox Extensions
 
 ```bash
 1. Tab Session Manager
@@ -115,7 +115,7 @@
 
 5. Malwarebytes Browser Guard
 
-6. uBlock Origin Lite
+6. uBlock Origin
 ```
 
 
