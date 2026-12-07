@@ -1,10 +1,67 @@
 # ⚡ linconf
-<br>
-
 
 **Linux Real-time Low-Latency Configuration Collection**
-<br><br>
 
+> Expand any item below to view its contents. Each code block can be copied independently.
+
+## Navigation
+
+<details>
+<summary><strong>Browse README sections</strong></summary>
+
+**Project overview**
+
+- [What's included](#whats-included)
+- [Tested hardware](#tested-hardware)
+- [Disclaimer](#disclaimer)
+
+**Desktop & productivity**
+
+- [Firefox extensions](#firefox-extensions)
+- [Safe Eyes](#safe-eyes)
+- [VS Code](#vs-code)
+- [GNOME on Wayland & GDM3](#gnome-on-wayland-gdm3)
+
+**System configuration**
+
+- [Battery](#battery)
+- [Linux kernel](#linux-kernel)
+- [CPU](#cpu)
+- [Sysctl](#sysctl)
+- [Fstab](#fstab)
+- [Fstrim](#fstrim)
+- [GRUB](#grub)
+- [Modprobe](#modprobe)
+- [X11](#x11)
+- [Environment](#environment)
+- [APT](#apt)
+- [RTIRQ](#rtirq)
+- [Thermal](#thermal)
+- [TLP](#tlp)
+- [ZRAM Swap](#zram-swap)
+- [Preload](#preload)
+- [NetworkManager](#networkmanager)
+
+**Audio & gaming**
+
+- [PipeWire](#pipewire)
+- [PulseAudio](#pulseaudio)
+- [EasyEffects](#easyeffects)
+- [DXVK](#dxvk)
+- [vkBasalt](#vkbasalt)
+- [GameMode](#gamemode)
+
+**Security & maintenance**
+
+- [User account protection](#user-account-protection)
+- [USBGuard](#usbguard)
+- [ClamAV](#clamav)
+- [Journald](#journald)
+- [Packages](#packages)
+
+</details>
+
+<a id="whats-included"></a>
 
 ## 📦 What's included
 
@@ -30,7 +87,7 @@
 - **fstrim** — daily SSD trim (idle priority)
 - **noatime** — reduce disk writes
 
-### 🔊 Audio 
+### 🔊 Audio
 - **Quantum 512/48000** — low latency
 - **S32LE format** — high precision
 - **Real-time priority** — rt.prio=80, nice=-10
@@ -72,6 +129,8 @@
 
 ---
 
+<a id="tested-hardware"></a>
+
 ## 🖥️ Tested Hardware
 
 | Component | Model |
@@ -86,6 +145,8 @@
 
 ---
 
+<a id="disclaimer"></a>
+
 ## ⚠️ Disclaimer
 
 > **Use at your own risk.**  
@@ -93,18 +154,16 @@
 > Always backup your data before applying.  
 > Tested only on Ubuntu/Debian-based distros.
 
-
-
-
 ---
-<br><br><br><br>
 
+<a id="firefox-extensions"></a>
 
+## Firefox Extensions
 
+<details>
+<summary><strong>Extension List</strong></summary>
 
-## Browser Firefox Extensions
-
-```bash
+```text
 1. Tab Session Manager
 
 2. Dark Reader
@@ -118,22 +177,27 @@
 6. uBlock Origin
 ```
 
+</details>
+
+---
+
+<a id="safe-eyes"></a>
 
 ## Safe Eyes
 
+<details>
+<summary><strong>Step 1 — Installation</strong></summary>
+
 ```bash
-# 1
-
-
 sudo apt install safeeyes
+```
 
+</details>
 
+<details>
+<summary><strong><code>~/.config/safeeyes/safeeyes.json</code></strong></summary>
 
-
-# 2
-# ~/.config/safeeyes/safeeyes.json
-
-
+```json
 {
     "allow_postpone": false,
     "long_break_duration": 600,
@@ -252,15 +316,18 @@ sudo apt install safeeyes
 }
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="vs-code"></a>
 
-## VS CODE
+## VS Code
 
-```bash
-# VS Code Extensions
+<details>
+<summary><strong>VS Code Extensions</strong></summary>
 
+```text
 1. @id:qufiwefefwoyn.kanagawa
 
 2. @id:pkief.material-icon-theme
@@ -272,10 +339,14 @@ sudo apt install safeeyes
 5. @id:ms-python.vscode-pylance
 
 6. @id:13xforever.language-x86-64-assembly
+```
 
+</details>
 
-# VS Code Settings
+<details>
+<summary><strong>VS Code Settings</strong></summary>
 
+```jsonc
 {
     // === WORKBENCH & UI (Интерфейс) ===
     "workbench.colorTheme"                         : "Kanagawa",
@@ -379,91 +450,106 @@ sudo apt install safeeyes
 }
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="battery"></a>
 
-## BAT 
+## Battery
+
+<details>
+<summary><strong>Battery Mode Shortcut</strong></summary>
 
 ```bash
-# 1
 # Change battery mode
 
 
 Fn + Q
+```
 
+</details>
 
+<details>
+<summary><strong>Conservation Mode</strong></summary>
 
-
-# 2
+```bash
 # CONSERVATION MODE
 
 
 sudo sh -c 'echo 1 > /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode'
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="linux-kernel"></a>
 
-## LINUX KERNEL
+## Linux Kernel
+
+<details>
+<summary><strong>Step 1</strong></summary>
 
 ```bash
-# 1
-
-
 sudo mkdir -p /etc/apt/keyrings
 wget -qO - https://dl.xanmod.org/archive.key | sudo gpg --dearmor -vo /etc/apt/keyrings/xanmod-archive-keyring.gpg
+```
 
+</details>
 
+<details>
+<summary><strong>Step 2</strong></summary>
 
-
-# 2
-
-
+```bash
 echo "deb [signed-by=/etc/apt/keyrings/xanmod-archive-keyring.gpg] http://deb.xanmod.org $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/xanmod-release.list
+```
 
+</details>
 
+<details>
+<summary><strong>Step 3 — Installation</strong></summary>
 
-
-# 3
-
-
+```bash
 sudo apt update && sudo apt install linux-xanmod-lts-x64v3
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="cpu"></a>
 
 ## CPU
 
+<details>
+<summary><strong>Step 1</strong></summary>
+
 ```bash
-# 1
-
-
 sudo sh -c 'echo performance > /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor'
+```
 
+</details>
 
+<details>
+<summary><strong>Step 2</strong></summary>
 
-
-# 2
-
-
+```bash
 sudo sh -c 'echo performance > /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference'
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="sysctl"></a>
 
-## SYSCTL
+## Sysctl
 
-```bash
-# 1
-# /etc/sysctl.d/realtime-lowlatency.conf
+<details>
+<summary><strong><code>/etc/sysctl.d/realtime-lowlatency.conf</code></strong></summary>
 
-
+```ini
 # --- CPU & Scheduler ---
 # Use schedutil for adaptive frequency scaling with low latency
 kernel.sched_latency_ns            = 8000000
@@ -536,27 +622,29 @@ net.ipv4.conf.all.rp_filter        = 2
 net.ipv4.conf.default.rp_filter    = 2
 net.ipv6.conf.all.use_tempaddr     = 2
 net.ipv6.conf.default.use_tempaddr = 2
+```
 
+</details>
 
+<details>
+<summary><strong>Apply Sysctl Settings</strong></summary>
 
-
-# 2
-
-
+```bash
 sudo sysctl --system
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="fstab"></a>
 
-## FSTAB 
+## Fstab
 
-```bash
-# 1
-# /etc/fstab
+<details>
+<summary><strong><code>/etc/fstab</code></strong></summary>
 
-
+```fstab
 # EFI System Partition
 /dev/disk/by-uuid/{YOUR UUID}  /boot/efi  vfat  defaults,umask=0077  0  1
 
@@ -573,17 +661,18 @@ UUID={YOUR UUID}  /  ext4  defaults,noatime,errors=remount-ro  0  1
 tmpfs  /tmp  tmpfs  defaults,noatime,mode=1777,size=4G,nosuid,nodev  0  0
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="fstrim"></a>
 
-## FSTRIM
+## Fstrim
 
-```bash
-# 1
-# /etc/systemd/system/fstrim.service.d/override.conf
+<details>
+<summary><strong><code>/etc/systemd/system/fstrim.service.d/override.conf</code></strong></summary>
 
-
+```ini
 [Service]
 ExecStart=
 ExecStart=/sbin/fstrim --all
@@ -598,68 +687,74 @@ StandardError=null
 Nice=19
 IOSchedulingClass=3
 CPUSchedulingPolicy=idle
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/systemd/system/fstrim.timer.d/override.conf</code></strong></summary>
 
-
-# 2
-# /etc/systemd/system/fstrim.timer.d/override.conf
-
-
+```ini
 [Timer]
 OnCalendar=
 OnCalendar=daily
 AccuracySec=1h
 Persistent=true
 WakeSystem=false
+```
 
+</details>
 
+<details>
+<summary><strong>Enable Services</strong></summary>
 
-
-# 3
-
-
+```bash
 sudo systemctl enable --now fstrim
 
 sudo systemctl enable --now fstrim.timer
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="grub"></a>
 
 ## GRUB
 
-```bash
-# 1
-# /etc/default/grub
+<details>
+<summary><strong><code>/etc/default/grub</code></strong></summary>
 
-
+```ini
 GRUB_DEFAULT=0
 GRUB_TIMEOUT=3
 GRUB_DISTRIBUTOR="Ubuntu (Vladislav Khudash)"
 GRUB_TERMINAL=console
 GRUB_CMDLINE_LINUX=""
 GRUB_CMDLINE_LINUX_DEFAULT="quiet splash preempt=full transparent_hugepage=madvise lockdown=integrity intel_iommu=on mitigations=auto audit=0 nowatchdog nmi_watchdog=0 nosoftlockup"
+```
 
+</details>
 
+<details>
+<summary><strong>Update GRUB</strong></summary>
 
-
-# 2
+```bash
 sudo update-grub
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="modprobe"></a>
 
-## MODPROBE
+## Modprobe
 
-```bash
-# 1
-# /etc/modprobe.d/blacklist-optimized.conf
+<details>
+<summary><strong><code>/etc/modprobe.d/blacklist-optimized.conf</code></strong></summary>
 
-
+```ini
 # --- Graphics & Framebuffers ---
 # Disable open-source Nouveau to prevent conflicts with proprietary NVIDIA driver
 blacklist nouveau
@@ -767,14 +862,14 @@ blacklist mptsas
 blacklist hfi1
 blacklist blowfish
 blacklist amd76x_edac
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/modprobe.d/nvidia.conf</code></strong></summary>
 
-
-# 2
-# /etc/modprobe.d/nvidia.conf 
-
-
+```ini
 # ======================================================================
 # Custom NVIDIA Kernel Module Configuration
 # Optimized for Linux Laptops, Low Latency, and Suspend/Resume Stability
@@ -824,14 +919,14 @@ options nvidia NVreg_ModifyDeviceFiles=1
 options nvidia NVreg_DeviceFileUID=0
 options nvidia NVreg_DeviceFileGID=44
 options nvidia NVreg_DeviceFileMode=0660
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/modprobe.d/usbhid.conf</code></strong></summary>
 
-
-# 3
-# /etc/modprobe.d/usbhid.conf
-
-
+```ini
 # --- USB HID Latency Optimizations ---
 
 # Set mouse polling rate to 1000Hz (1ms interval) for lower input lag
@@ -845,25 +940,29 @@ options usbhid kbpoll=1
 
 # Increase timeout to 200ms to prevent lag when waking up wireless devices
 options usbhid timeout=200
+```
 
+</details>
 
+<details>
+<summary><strong>Rebuild initramfs</strong></summary>
 
-
-# 4
+```bash
 sudo update-initramfs -u -k all
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="x11"></a>
 
 ## X11
 
-```bash
-# 1
-# /etc/X11/xorg.conf.d/10-nvidia.conf
+<details>
+<summary><strong><code>/etc/X11/xorg.conf.d/10-nvidia.conf</code></strong></summary>
 
-
+```ini
 Section "Device"
     Identifier "Nvidia Card"
     VendorName "NVIDIA Corporation"
@@ -888,16 +987,18 @@ Section "Extensions"
 EndSection
 ```
 
-<br><br>
+</details>
 
+---
 
-## ENVIRONMENT
+<a id="environment"></a>
+
+## Environment
+
+<details>
+<summary><strong><code>/etc/environment</code></strong></summary>
 
 ```bash
-# 1
-# /etc/environment
-
-
 # --- System Paths ---
 PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
 
@@ -961,15 +1062,18 @@ WINEDEBUG=-all
 PROTON_LOG=0
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="gnome-on-wayland-gdm3"></a>
 
-## I USE: GNOME ON WAYLAND AND GDM3 
+## GNOME on Wayland & GDM3
 
-```bash
-# GNOME Extensions
+<details>
+<summary><strong>GNOME Extensions</strong></summary>
 
+```text
 1. just-perfection-desktop@just-perfection
 
 2. dash-to-panel@jderose9.github.com
@@ -977,11 +1081,14 @@ PROTON_LOG=0
 3. clipboard-indicator@tudmotu.com
 
 4. Vitals@CoreCoding.com
+```
 
+</details>
 
-# GNOME Settings
+<details>
+<summary><strong>GNOME Settings</strong></summary>
 
-
+```bash
 # --- 1. Power Management (Battery Life Optimization) ---
 # Automatically trigger power-saver profile when battery is low
 gsettings set org.gnome.settings-daemon.plugins.power power-saver-profile-on-low-battery true
@@ -1039,17 +1146,18 @@ gsettings set org.gnome.desktop.interface cursor-size 30
 gsettings set org.gnome.settings-daemon.plugins.color night-light-temperature 3200
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="apt"></a>
 
 ## APT
 
+<details>
+<summary><strong><code>/etc/apt/apt.conf.d/99-optimized</code></strong></summary>
+
 ```bash
-# 1
-# /etc/apt/apt.conf.d/99-optimized
-
-
 APT::Get::Assume-Yes "false";
 APT::Get::Quiet      "true";
 
@@ -1085,27 +1193,29 @@ Dir::Log           "/dev/null";
 Dir::Log::Terminal "/dev/null";
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="rtirq"></a>
 
 ## RTIRQ
 
+<details>
+<summary><strong>Enable Services</strong></summary>
+
 ```bash
-# 1
-
-
 sudo apt update && sudo apt install rtirq-init
 
 sudo systemctl enable --now rtirq
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/default/rtirq</code></strong></summary>
 
-
-# 2
-# /etc/default/rtirq
-
-
+```ini
 # --- Priority List ---
 RTIRQ_NAME_LIST="xhci nvme snd"
 RTIRQ_HIGH_LIST="xhci nvme"
@@ -1136,27 +1246,29 @@ RTIRQ_DEBUG=0
 RTIRQ_VERBOSE=0
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="thermal"></a>
 
-## THERMAL
+## Thermal
+
+<details>
+<summary><strong>Enable Services</strong></summary>
 
 ```bash
-# 1
-
-
 sudo apt update && sudo apt install thermald
 
 sudo systemctl enable --now thermald
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/thermald/thermal-conf.xml</code></strong></summary>
 
-
-# 2
-# /etc/thermald/thermal-conf.xml
-
-
+```xml
 <?xml version="1.0"?>
 <ThermalConfiguration>
     <Platform>
@@ -1195,27 +1307,29 @@ sudo systemctl enable --now thermald
 </ThermalConfiguration>
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="tlp"></a>
 
 ## TLP
 
+<details>
+<summary><strong>Enable Services</strong></summary>
+
 ```bash
-# 1
-
-
 sudo apt update && sudo apt install tlp tlp-rdw
 
 sudo systemctl enable --now tlp
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/tlp.conf</code></strong></summary>
 
-
-# 2
-# /etc/tlp.conf
-
-
+```ini
 # TLP 1.8.0 - Lenovo LOQ 15IAX9
 
 
@@ -1247,26 +1361,29 @@ START_CHARGE_THRESH_BAT0=0
 STOP_CHARGE_THRESH_BAT0=1
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="zram-swap"></a>
 
-## ZRAMSWAP
+## ZRAM Swap
+
+<details>
+<summary><strong>Enable Services</strong></summary>
 
 ```bash
-# 1
-
 sudo apt update && sudo apt install zram-tools
 
 sudo systemctl enable --now zramswap
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/default/zramswap</code></strong></summary>
 
-
-# 2
-# /etc/default/zramswap
-
-
+```ini
 ENABLED=true
 PERCENTAGE=50
 ALGO=zstd
@@ -1280,27 +1397,29 @@ MEM_LIMIT=0
 WRITEBACK_THRESHOLD=0
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="preload"></a>
 
-## PRELOAD
+## Preload
+
+<details>
+<summary><strong>Enable Services</strong></summary>
 
 ```bash
-# 1
-
-
 sudo apt update && sudo apt install preload 
 
 sudo systemctl enable --now preload
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/preload.conf</code></strong></summary>
 
-
-# 2
-# /etc/preload.conf
-
-
+```ini
 # ====================
 # PRELOAD 0.6.4 
 # NVMe SSD
@@ -1331,17 +1450,18 @@ processes=30
 sortstrategy=0
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="networkmanager"></a>
 
-## NETWORKMANAGER
+## NetworkManager
 
-```bash
-# 1
-# /etc/NetworkManager/NetworkManager.conf
+<details>
+<summary><strong><code>/etc/NetworkManager/NetworkManager.conf</code></strong></summary>
 
-
+```ini
 [main]
 plugins=ifupdown,keyfile
 
@@ -1352,35 +1472,38 @@ managed=false
 
 [device]
 wifi.scan-rand-mac-address=yes
+```
 
+</details>
 
+<details>
+<summary><strong>Restart Services</strong></summary>
 
-
-# 2
-
-
+```bash
 sudo systemctl restart NetworkManager
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="pipewire"></a>
 
-## PIPEWIRE
+## PipeWire
+
+<details>
+<summary><strong>Step 1 — Installation</strong></summary>
 
 ```bash
-# 1
-
-
 sudo update && sudo apt install pipewire pipewire-pulse pipewire-audio-client-libraries wireplumber libspa-0.2-bluetooth
+```
 
+</details>
 
+<details>
+<summary><strong><code>/home/{YOUR USER}/.config/pipewire/pipewire.conf</code></strong></summary>
 
-
-# 2
-# /home/{YOUR USER}/.config/pipewire/pipewire.conf
-
-
+```ini
 context.properties = {
     log.level                   = 0
     core.daemon                 = true
@@ -1455,14 +1578,14 @@ pulse.properties = {
 pulse.cmd = [
     { cmd = "load-module" args = "module-always-sink" flags = [] }
 ]
+```
 
+</details>
 
+<details>
+<summary><strong><code>/home/{YOUR USER}/.config/pipewire/pipewire-pulse.conf</code></strong></summary>
 
-
-# 3
-# /home/{YOUR USER}/.config/pipewire/pipewire-pulse.conf
-
-
+```ini
 context.properties = {
     log.level                   = 0
     default.clock.rate          = 48000
@@ -1513,14 +1636,14 @@ pulse.properties = {
     pulse.default.format = "S32LE"
     vm.overrides         = { pulse.min.quantum = 512/48000 }
 }
+```
 
+</details>
 
+<details>
+<summary><strong><code>/home/{YOUR USER}/.config/pipewire/client.conf</code></strong></summary>
 
-
-# 4
-# /home/{YOUR USER}/.config/pipewire/client.conf
-
-
+```ini
 context.properties = {
     log.level = 0
 }
@@ -1551,14 +1674,14 @@ stream.properties = {
     channelmix.upmix        = false
     channelmix.upmix-method = psd
 }
+```
 
+</details>
 
+<details>
+<summary><strong><code>/home/{YOUR USER}/.config/pipewire/jack.conf</code></strong></summary>
 
-
-# 5
-# /home/{YOUR USER}/.config/pipewire/jack.conf
-
-
+```ini
 context.properties = {
     log.level                   = 0
     default.clock.rate          = 48000
@@ -1608,14 +1731,14 @@ jack.properties = {
     resample.quality       = 15
     dither.method          = "shibata"
 }
+```
 
+</details>
 
+<details>
+<summary><strong><code>/home/{YOUR USER}/.config/wireplumber/wireplumber.conf.d/50-alsa-lowlatency.conf</code></strong></summary>
 
-
-# 6
-# /home/{YOUR USER}/.config/wireplumber/wireplumber.conf.d/50-alsa-lowlatency.conf
-
-
+```ini
 monitor.alsa.rules = [
   {
     matches = [
@@ -1643,27 +1766,29 @@ monitor.alsa.rules = [
     }
   }
 ]
+```
 
+</details>
 
+<details>
+<summary><strong>Restart Services</strong></summary>
 
-
-# 7
-
-
+```bash
 systemctl --user restart pipewire.service pipewire-pulse.service wireplumber.service
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="pulseaudio"></a>
 
-## PULSE
+## PulseAudio
 
-```bash
-# 1
-# /etc/pulse/daemon.conf
+<details>
+<summary><strong><code>/etc/pulse/daemon.conf</code></strong></summary>
 
-
+```ini
 high-priority = yes
 nice-level = 0
 realtime-scheduling = yes
@@ -1685,25 +1810,26 @@ deferred-volume-safety-margin-usec = 1000
 log-target = null
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="easyeffects"></a>
 
-# EASYEFFECTS
+## EasyEffects
 
 [EasyEffects](https://github.com/vk-candpython/easyeffects)
 
+---
 
-<br><br>
+<a id="dxvk"></a>
 
+## DXVK
 
-# DXVK
+<details>
+<summary><strong><code>/home/{YOUR USER}/.config/dxvk/dxvk.conf</code></strong></summary>
 
-```bash
-# 1
-# /home/{YOUR USER}/.config/dxvk/dxvk.conf
-
-
+```ini
 # --- DXGI (Latency & Display) ---
 dxgi.maxFrameLatency = 1
 dxgi.syncInterval = 0
@@ -1753,25 +1879,27 @@ dxgi.debug = False
 d3d11.apitraceMode = False
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="vkbasalt"></a>
 
-# VKBASALT
+## vkBasalt
+
+<details>
+<summary><strong>Step 1 — Installation</strong></summary>
 
 ```bash
-# 1
-
-
 sudo apt update && sudo apt install vkbasalt
+```
 
+</details>
 
+<details>
+<summary><strong><code>/home/{YOUR USER}/.config/vkBasalt/vkBasalt.conf</code></strong></summary>
 
-
-# 2
-# /home/{YOUR USER}/.config/vkBasalt/vkBasalt.conf
-
-
+```ini
 # --- General Settings & Effects Pipeline ---
 [general]
 effects = smaa:lut:vibrance:cas
@@ -1820,22 +1948,27 @@ enabled = false
 
 [denoise]
 enabled = false
+```
 
+</details>
 
+<details>
+<summary><strong><code>/home/{YOUR USER}/.config/vkBasalt/luts/lut.cube</code></strong></summary>
 
-
-# 3
-# /home/{YOUR USER}/.config/vkBasalt/luts/lut.cube
-
-
+```text
 Download LUTs from the Internet
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="user-account-protection"></a>
 
-## USER
+## User Account Protection
+
+<details>
+<summary><strong>Protection Commands</strong></summary>
 
 ```bash
 # Protection when creating a new user
@@ -1846,29 +1979,31 @@ sudo chattr +i /etc/passwd
 sudo chattr +i /etc/shadow
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="usbguard"></a>
 
-## USBGUARD
+## USBGuard
+
+<details>
+<summary><strong>Enable Services</strong></summary>
 
 ```bash
-# 1
-
-
 sudo apt update && sudo apt install usbguard
 
 sudo systemctl enable --now usbguard
 
 sudo usbguard generate-policy | sudo tee /etc/usbguard/rules.conf
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/usbguard/usbguard-daemon.conf</code></strong></summary>
 
-
-# 2
-# /etc/usbguard/usbguard-daemon.conf
-
-
+```ini
 # --- Основные правила и пути ---
 RuleFile=/etc/usbguard/rules.conf
 RuleFolder=/etc/usbguard/rules.d/
@@ -1900,35 +2035,38 @@ DeviceManagerBackend=uevent
 # Stealth-режим: Ноль дискового ввода-вывода на логи аудита
 AuditBackend=FileAudit
 AuditFilePath=/dev/null
+```
 
+</details>
 
+<details>
+<summary><strong>Restart Services</strong></summary>
 
-
-# 3
-
-
+```bash
 sudo systemctl restart usbguard
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="clamav"></a>
 
-# CLAMAV
+## ClamAV
+
+<details>
+<summary><strong>Step 1 — Installation</strong></summary>
 
 ```bash
-# 1
-
-
 sudo apt update && sudo apt install clamav clamav-daemon 
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/clamav/clamd.conf</code></strong></summary>
 
-
-# 2
-# /etc/clamav/clamd.conf
-
-
+```ini
 # --- Настройки сокета и прав ---
 LocalSocket /var/run/clamav/clamd.ctl
 FixStaleSocket true
@@ -1981,14 +2119,14 @@ DatabaseDirectory /var/lib/clamav
 OfficialDatabaseOnly true
 Bytecode true
 BytecodeSecurity TrustSigned
+```
 
+</details>
 
+<details>
+<summary><strong><code>/etc/clamav/freshclam.conf</code></strong></summary>
 
-
-# 3
-# /etc/clamav/freshclam.conf
-
-
+```ini
 DatabaseOwner clamav
 DatabaseDirectory /var/lib/clamav
 
@@ -2016,17 +2154,18 @@ Foreground false
 Debug false
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="journald"></a>
 
-## JOURNALD
+## Journald
 
-```bash
-# 1
-# /etc/systemd/journald.conf
+<details>
+<summary><strong><code>/etc/systemd/journald.conf</code></strong></summary>
 
-
+```ini
 [Journal]
 
 # Store logs in RAM only
@@ -2040,33 +2179,38 @@ Compress=yes
 
 # Disable wall message forwarding
 ForwardToWall=no
+```
 
+</details>
 
+<details>
+<summary><strong>Restart Services</strong></summary>
 
-
-# 2
-
-
+```bash
 sudo systemctl restart systemd-journald
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="gamemode"></a>
 
-## GAMEMODE
+## GameMode
+
+<details>
+<summary><strong>Step 1 — Installation</strong></summary>
 
 ```bash
-# 1
-
-
 sudo apt update && sudo apt install gamemode
+```
 
+</details>
 
-# 2
-# /etc/gamemode.ini
+<details>
+<summary><strong><code>/etc/gamemode.ini</code></strong></summary>
 
-
+```ini
 [general]
 reaper_freq = 5
 desiredgov = performance
@@ -2096,14 +2240,18 @@ verbose = false
 logfile = /dev/null
 ```
 
+</details>
 
-<br><br>
+---
 
+<a id="packages"></a>
 
-## PACKAGES
+## Packages
+
+<details>
+<summary><strong>System Architecture & Flatpak Settings</strong></summary>
 
 ```bash
-# 1
 # --- SYSTEM ARCHITECTURE & FLATPAK SETTINGS ---
 
 
@@ -2118,11 +2266,14 @@ sudo apt install -y flatpak gnome-software-plugin-flatpak gnome-software
 # Add Flathub repository and Flatseal (GUI for managing Flatpak permissions)
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install -y flathub com.github.tchx84.Flatseal
+```
 
+</details>
 
+<details>
+<summary><strong>Performance & Kernel Tools</strong></summary>
 
-
-# 2
+```bash
 # --- PERFORMANCE & KERNEL TOOLS ---
 
 
@@ -2130,11 +2281,14 @@ flatpak install -y flathub com.github.tchx84.Flatseal
 sudo apt install -y \
     fwupd rtirq-init thermald \
     zram-tools tlp tlp-rdw
+```
 
+</details>
 
+<details>
+<summary><strong>Graphics & Mesa Drivers</strong></summary>
 
-
-# 3
+```bash
 # --- GRAPHICS & MESA DRIVERS ---
 
 
@@ -2144,11 +2298,14 @@ sudo apt install -y \
     mesa-va-drivers mesa-vdpau-drivers mesa-utils \
     vulkan-tools vkbasalt libvulkan1 libvulkan1:i386 \
     libvulkan-dev libvulkan-dev:i386 libvdpau-va-gl1 libva2 libvdpau1
+```
 
+</details>
 
+<details>
+<summary><strong>Development Environment</strong></summary>
 
-
-# 4
+```bash
 # --- DEVELOPMENT ENVIRONMENT ---
 
 
@@ -2157,11 +2314,14 @@ sudo apt install -y \
     build-essential meson ninja-build pkg-config make cmake \
     python3 python3-pip python3-venv python3-dev python3-tk \
     libglib2.0-dev libudev-dev libssl-dev libcap-dev libavif-dev libpixman-1-dev
+```
 
+</details>
 
+<details>
+<summary><strong>Multimedia & Audio Dev</strong></summary>
 
-
-# 5
+```bash
 # --- MULTIMEDIA & AUDIO DEV ---
 
 
@@ -2170,11 +2330,14 @@ sudo apt install -y \
     libpipewire-0.3-dev libspa-0.2-dev libpulse-dev \
     libjack-jackd2-dev libsndfile1-dev libasound2-dev \
     libasound2-plugins:i386 pulseaudio-utils ffmpeg vlc
+```
 
+</details>
 
+<details>
+<summary><strong>Gaming & Wine Compatibility</strong></summary>
 
-
-# 6
+```bash
 # --- GAMING & WINE COMPATIBILITY ---
 
 
@@ -2190,11 +2353,14 @@ sudo apt install -y \
     libxfixes-dev libxrandr-dev libxcursor-dev libxrender-dev \
     libxxf86vm-dev libxtst-dev libxres-dev libxmu-dev \
     libwayland-dev libdrm-dev
+```
 
+</details>
 
+<details>
+<summary><strong>System Utilities & GUI</strong></summary>
 
-
-# 7
+```bash
 # --- SYSTEM UTILITIES & GUI ---
 
 
@@ -2205,5 +2371,6 @@ sudo apt install -y \
     ufw stacer synaptic
 ```
 
+</details>
 
-<br><br>
+---
