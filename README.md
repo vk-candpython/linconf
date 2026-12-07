@@ -2314,3 +2314,12 @@ sudo apt install -y \
 </details>
 
 ---
+
+
+<div align="center">
+
+**[⬆ Back to Top](#-linconf)**
+
+*My Linux (Ubuntu) configuration*
+
+</div>
